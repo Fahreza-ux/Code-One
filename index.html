@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MediCure | RS Gigi & Umum Terintegrasi</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS Library for scroll animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+            color: #1f2937;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0891b2;
+            border-radius: 12px;
+        }
+
+        /* navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            z-index: 1000;
+            padding: 0.8rem 2rem;
+            transition: all 0.3s ease;
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0f766e, #0d9488);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #4b5563;
+            display: block;
+            line-height: 1.2;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links li a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1f2937;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links li a:hover {
+            color: #0d9488;
+        }
+        .btn-appointment {
+            background: #0d9488;
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+        .btn-appointment:hover {
+            background: #0f766e;
+            transform: scale(1.02);
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(120deg, #e0f2fe 0%, #ccfbf1 100%);
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero:before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(13,148,136,0.1) 0%, rgba(13,148,136,0) 70%);
+            top: -100px;
+            right: -50px;
+            border-radius: 50%;
+        }
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .hero-left {
+            flex: 1;
+            min-width: 280px;
+        }
+        .hero-left h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(145deg, #0f172a, #115e59);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-left p {
+            font-size: 1.1rem;
+            color: #334155;
+            margin: 1.5rem 0;
+            max-width: 500px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: #0d9488;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .btn-primary:hover {
+            background: #0f766e;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #0d9488;
+            color: #0d9488;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: #0d9488;
+            color: white;
+        }
+        .hero-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .hero-right img {
+            max-width: 100%;
+            width: 400px;
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Section umum */
+        .section {
+            padding: 5rem 2rem;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+        .section-sub {
+            text-align: center;
+            color: #4b5563;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+        }
+
+        /* Cards layanan */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -12px rgba(13,148,136,0.2);
+            border-color: #ccfbf1;
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: #0d9488;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .service-card p {
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        /* Bagian Rumah Sakit: Gigi & Umum + Lainnya (ICU, Radiologi) */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .dept-item {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+        .dept-img {
+            background: #e6fffa;
+            padding: 2rem;
+            text-align: center;
+            font-size: 3rem;
+            color: #0d9488;
+        }
+        .dept-info {
+            padding: 1.5rem;
+        }
+        .dept-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+        .dept-info p {
+            color: #4b5563;
+        }
+
+        /* Testimonial */
+        .testimonial {
+            background: #f0fdfa;
+            border-radius: 48px;
+        }
+        .testi-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .testi-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+        }
+        .testi-card i {
+            font-size: 2rem;
+            color: #14b8a6;
+        }
+        .testi-card p {
+            font-style: italic;
+            margin: 1rem 0;
+            color: #334155;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #0f766e, #0d9488);
+            border-radius: 48px;
+            padding: 3rem;
+            text-align: center;
+            color: white;
+        }
+        .cta h2 {
+            font-size: 2rem;
+        }
+        .cta button {
+            background: white;
+            color: #0d9488;
+            margin-top: 1rem;
+            border: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: white;
+                padding: 1rem;
+                margin-top: 1rem;
+                border-radius: 28px;
+                gap: 1rem;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero-left h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1f2937;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            z-index: 1100;
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h2>MediCure<span>Hospital & Dental Center</span></h2>
+        </div>
+        <div class="menu-toggle" id="mobileMenu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#departemen">Departemen</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
+            <li><a href="#kontak" class="btn-appointment">Booking Janji</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- Hero / Home -->
+<section id="home" class="hero">
+    <div class="hero-container">
+        <div class="hero-left" data-aos="fade-right" data-aos-duration="800">
+            <h1>Kesehatan Gigi & Umum, Satu Atap</h1>
+            <p>Rumah sakit terintegrasi dengan teknologi mutakhir, tenaga profesional, dan perawatan personal untuk senyum sehat serta tubuh bugar.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="bookingHero">Buat Janji Medis</button>
+                <button class="btn-outline" id="exploreBtn">Jelajahi Layanan</button>
+            </div>
+        </div>
+        <div class="hero-right" data-aos="fade-left" data-aos-duration="800">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966325.png" alt="ilustrasi dokter gigi">
+        </div>
+    </div>
+</section>
+
+<!-- Layanan Unggulan -->
+<section id="layanan" class="section">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Layanan Medis Unggulan</div>
+        <div class="section-sub" data-aos="fade-up">Fasilitas lengkap untuk perawatan gigi, umum, serta dukungan gawat darurat</div>
+        <div class="services-grid">
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="service-icon"><i class="fas fa-tooth"></i></div>
+                <h3>Klinik Gigi Spesialis</h3>
+                <p>Perawatan saluran akar, behel, veneer, implant gigi dengan teknologi CAD/CAM.</p>
+            </div>
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                <h3>Penyakit Dalam</h3>
+                <p>Diagnosis & terapi untuk hipertensi, diabetes, dan gangguan metabolik.</p>
+            </div>
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="service-icon"><i class="fas fa-baby-carriage"></i></div>
+                <h3>Pediatri & Lansia</h3>
+                <p>Perawatan ramah anak dan program geriatri untuk lansia aktif.</p>
+            </div>
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="service-icon"><i class="fas fa-x-ray"></i></div>
+                <h3>Radiologi Digital</h3>
+                <p>CT Scan, MRI, dan rontgen gigi dengan hasil cepat & akurat.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bagian Rumah Sakit: Gigi, Umum, dan Lainnya (ICU, Gawat Darurat) -->
+<section id="departemen" class="section" style="background: #ffffff;">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Ruang Spesialisasi & Layanan Lainnya</div>
+        <div class="section-sub" data-aos="fade-up">Kami menyediakan area khusus untuk perawatan gigi, rawat inap umum, ICU, dan rehabilitasi medik.</div>
+        <div class="dept-grid">
+            <div class="dept-item" data-aos="flip-left">
+                <div class="dept-img"><i class="fas fa-smile"></i></div>
+                <div class="dept-info">
+                    <h3>🏥 Kedokteran Gigi</h3>
+                    <p>Konsultasi gigi, bedah mulut, estetika dental, serta perawatan periodontal. Tim dokter gigi spesialis selalu siap.</p>
+                </div>
+            </div>
+            <div class="dept-item" data-aos="flip-left" data-aos-delay="100">
+                <div class="dept-img"><i class="fas fa-hospital-user"></i></div>
+                <div class="dept-info">
+                    <h3>🩺 Rawat Inap Umum</h3>
+                    <p>Kamar VIP, Kelas 1, dan standar dengan perawatan holistik untuk penyakit umum, pasca operasi, dan perawatan intensif non-ICU.</p>
+                </div>
+            </div>
+            <div class="dept-item" data-aos="flip-left" data-aos-delay="200">
+                <div class="dept-img"><i class="fas fa-procedures"></i></div>
+                <div class="dept-info">
+                    <h3>⚕️ ICU & ICCU</h3>
+                    <p>Unit perawatan intensif modern dengan monitor 24/7, ventilator, dan tim anestesi khusus.</p>
+                </div>
+            </div>
+            <div class="dept-item" data-aos="flip-left" data-aos-delay="300">
+                <div class="dept-img"><i class="fas fa-brain"></i></div>
+                <div class="dept-info">
+                    <h3>🧠 Rehabilitasi Medik</h3>
+                    <p>Fisioterapi, terapi wicara, okupasi, dan pemulihan pasca stroke.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimoni -->
+<section id="testimoni" class="section testimonial">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Apa Kata Pasien Kami</div>
+        <div class="testi-grid">
+            <div class="testi-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-quote-left"></i>
+                <p>"Perawatan gigi di sini sangat nyaman, dokter menjelaskan detail. Hasil behel rapi dan cepat."</p>
+                <h4>— Amanda, 28th</h4>
+            </div>
+            <div class="testi-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-quote-left"></i>
+                <p>"Rawat inap untuk operasi usus buntu, pelayanan ramah, ruang ICU sangat terawat. Terima kasih MediCure."</p>
+                <h4>— Bapak Herman</h4>
+            </div>
+            <div class="testi-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-quote-left"></i>
+                <p>"Klinik gigi & umum terintegrasi memudahkan kontrol. Rekomendasi untuk keluarga."</p>
+                <h4>— Keluarga Santoso</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA + Kontak / Booking -->
+<section id="kontak" class="section">
+    <div class="container">
+        <div class="cta" data-aos="zoom-in-up">
+            <h2>Butuh Konsultasi atau Janji Medis?</h2>
+            <p style="margin-top: 0.8rem;">Hubungi tim kami atau booking secara online untuk Gigi & Umum.</p>
+            <button id="ctaBookingBtn" class="btn-primary" style="background: white; color: #0d9488; margin-top: 1.5rem;">Booking Sekarang</button>
+            <div style="margin-top: 1.5rem; font-size: 0.9rem;">
+                <i class="fas fa-phone-alt"></i> +62 21 1234 5678 &nbsp;&nbsp;| <i class="fas fa-envelope"></i> info@medicure.com
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>&copy; 2025 MediCure Hospital & Dental Center — Berlisensi & Terakreditasi Paripurna. Sehat Bersama, Senyum Ceria.</p>
+</footer>
+
+<div id="toastMessage" class="toast-msg">✅ Janji temu berhasil diajukan! CS akan menghubungi.</div>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- GSAP for advanced entrance but AOS cukup, tambah animasi custom -->
+<script>
+    // init AOS
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+    });
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenu');
+    const navLinks = document.getElementById('navLinks');
+    mobileBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            if(targetId === "") return;
+            const targetEl = document.getElementById(targetId);
+            if(targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if(navLinks.classList.contains('active')) navLinks.classList.remove('active');
+            }
+        });
+    });
+
+    // Booking & toast notifikasi
+    const showToast = (msg) => {
+        const toast = document.getElementById('toastMessage');
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateY(0)';
+        toast.innerText = msg || "✅ Janji temu berhasil diajukan! CS akan menghubungi.";
+        setTimeout(() => {
+            toast.style.opacity = '0';
+        }, 3000);
+    };
+
+    const bookingHandler = () => {
+        // Simulasi booking form sederhana via prompt / bisa juga open modal, tapi lebih user friendly:
+        const nama = prompt("Masukkan nama lengkap Anda:", "Nama Pasien");
+        if(nama && nama.trim() !== "") {
+            const layanan = prompt("Pilih layanan: (Gigi / Umum / Lainnya)", "Gigi");
+            if(layanan) {
+                showToast(`Terima kasih ${nama}, janji untuk layanan ${layanan} akan segera diproses.`);
+            } else {
+                showToast("Booking dibatalkan.");
+            }
+        } else if (nama === "") {
+            showToast("Nama tidak boleh kosong.");
+        } else {
+            showToast("Booking dibatalkan.");
+        }
+    };
+
+    const heroBtn = document.getElementById('bookingHero');
+    const ctaBtn = document.getElementById('ctaBookingBtn');
+    const exploreBtn = document.getElementById('exploreBtn');
+
+    heroBtn.addEventListener('click', bookingHandler);
+    ctaBtn.addEventListener('click', bookingHandler);
+    
+    exploreBtn.addEventListener('click', () => {
+        const layananSection = document.getElementById('layanan');
+        if(layananSection) layananSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Optional: Navbar background change on scroll
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if(window.scrollY > 50) {
+            navbar.style.background = 'rgba(255,255,255,1)';
+            navbar.style.boxShadow = '0 8px 20px rgba(0,0,0,0.05)';
+        } else {
+            navbar.style.background = 'rgba(255,255,255,0.96)';
+            navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.03)';
+        }
+    });
+
+    // Animasi tambahan: hover effect on service cards / dept items
+    const cards = document.querySelectorAll('.service-card, .dept-item');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transition = 'transform 0.25s ease, box-shadow 0.3s';
+        });
+    });
+
+    // Add micro-interaction to CTA phone/email (copy fallback)
+    console.log("Ready - RS Gigi & Umum dengan animasi professional");
+</script>
+</body>
+</html>
